@@ -62,8 +62,10 @@ RUN mkdir -p /usr/share/fonts/jetbrains-mono && \
 # Verify installations
 RUN pandoc --version && typst --version
 
-# Install RDM
-RUN pip install --no-cache-dir --break-system-packages rdm
+# Install RDM from local source
+COPY . /tmp/rdm
+RUN pip install --no-cache-dir --break-system-packages /tmp/rdm && \
+    rm -rf /tmp/rdm
 
 WORKDIR /dhf
 
